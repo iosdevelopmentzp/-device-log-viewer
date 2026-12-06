@@ -52,7 +52,7 @@ Files in `~/Library/Application Support/LogReader/`:
 
 To start again from zero, delete `~/Library/Application Support/LogReader/` and run `Scripts/install.sh` again.
 
-The app icon is drawn by `Scripts/make-icon.swift`. To change it, run `swift Scripts/make-icon.swift /tmp/icon.png` and cut the sizes into `LogReader/Assets.xcassets/AppIcon.appiconset` with `sips`.
+The app icon is the Icon Composer document `LogReader/AppIcon.icon` (`icon.json` and one SVG layer). The system draws the glass, every size and the Default, Dark, Clear and Tinted looks from it. To change it, open the document in Icon Composer (Xcode → Open Developer Tool → Icon Composer).
 
 ## Window
 

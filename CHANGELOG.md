@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Scripts/check-anonymous.sh`: fails when a file or the last commit message names an owner project, company, host or person (a denylist outside the repository at `~/.config/logreader/anonymity-denylist.txt`, plus built-in patterns for bundle IDs and hosts). `Scripts/build.sh` runs it first. The tests, the docs and the example profile use the sample vocabulary from `.claude/rules/anonymity.md`; the trailing example profile is now `docs/profiles/text-trailing.json` (`Example App`, `com.example`).
 
 ### Changed
+- The new app icon: a green tile with three log lines, as the Icon Composer document `LogReader/AppIcon.icon`. macOS 26 draws the glass and the Dark, Clear and Tinted looks from it.
 - `Scripts/install.sh` reads the signing identity only from `~/.config/logreader/sign-identity` or `LOGREADER_SIGN_IDENTITY`.
 - Log profiles: the log format is no longer fixed in the app. Each project describes its log files in `<project folder>/.logreader/profile.json` (where the files are, how entries are framed, how the header line is parsed, the levels with their colors, the attributes that become columns and facets, the field lines, the source file extension and the editor command). Settings → Projects holds the project folders; "Create Example Profile" writes a starting point; the profiles are read again when the file changes. A file is read with the profile whose bundle ID prefix matches the app, or whose file name pattern matches, or with the built-in JSON lines profile (one JSON object per line with the keys that `os.Logger` entries have). The old fixed format is now the example profile `docs/profiles/text-trailing.json`; nothing about it stays in the code. Schema: `docs/log-format.md`; decision: `docs/adr/0006-log-profiles.md`.
 - Columns, header filters, filter chips, the Filters menu levels, "Search in" scopes, the row context menu, the inspector rows, the JSON export keys and the Dock alert follow the profile. Level colors come from a style token in the profile (`red`, `orange`, …); the Filters menu shows "<alert levels> Only" and "<first highlighted level> and Above" instead of fixed items.
@@ -20,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Expand Rows draws only the lines that are on screen, so scrolling past a long entry no longer lags (a 40 000-character entry took 11–43 ms per frame, because the whole text was laid out again on every redraw). The expanded message always uses the monospaced font. A row shows up to 1000 lines; a longer entry ends with "… N more lines. The inspector shows the whole entry." Tabs show as four spaces, and a lone carriage return starts a new line.
 
 ### Removed
+- `LogReader/Assets.xcassets/AppIcon.appiconset` and `Scripts/make-icon.swift`, which drew the old icon.
 - The bundle ID prefix setting (it comes from the profile) and the fixed `log-*.txt` file pattern.
 
 ### Fixed

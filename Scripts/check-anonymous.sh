@@ -4,7 +4,7 @@ set -o pipefail
 cd "${0:A:h}/.."
 
 DENYLIST="${LOGREADER_DENYLIST:-$HOME/.config/logreader/anonymity-denylist.txt}"
-ALLOWED_HOSTS='^(github\.com|[a-z0-9-]+\.github\.com|gitlab\.com|api\.anthropic\.com|claude\.ai|([a-z0-9-]+\.)*example\.(com|org)|([a-z0-9-]+\.)*invalid|localhost|127\.0\.0\.1|keepachangelog\.com|semver\.org|www\.apple\.com|developer\.apple\.com|host)$'
+ALLOWED_HOSTS='^(github\.com|[a-z0-9-]+\.github\.com|gitlab\.com|api\.anthropic\.com|claude\.ai|([a-z0-9-]+\.)*example\.(com|org)|([a-z0-9-]+\.)*invalid|localhost|127\.0\.0\.1|keepachangelog\.com|semver\.org|www\.apple\.com|developer\.apple\.com|www\.w3\.org|host)$'
 APP_BUNDLE_ID='com\.dev\.com\.LogReader'
 
 FILES=("${(@f)$(git ls-files -co --exclude-standard 2>/dev/null)}")
