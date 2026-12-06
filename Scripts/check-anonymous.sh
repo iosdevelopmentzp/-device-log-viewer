@@ -5,7 +5,7 @@ cd "${0:A:h}/.."
 
 DENYLIST="${LOGREADER_DENYLIST:-$HOME/.config/logreader/anonymity-denylist.txt}"
 ALLOWED_HOSTS='^(github\.com|[a-z0-9-]+\.github\.com|gitlab\.com|api\.anthropic\.com|claude\.ai|([a-z0-9-]+\.)*example\.(com|org)|([a-z0-9-]+\.)*invalid|localhost|127\.0\.0\.1|keepachangelog\.com|semver\.org|www\.apple\.com|developer\.apple\.com|www\.w3\.org|host)$'
-APP_BUNDLE_ID='com\.dev\.com\.LogReader'
+APP_BUNDLE_ID='com\.dev\.com\.LogReader(\.debug)?'
 
 FILES=("${(@f)$(git ls-files -co --exclude-standard 2>/dev/null)}")
 if [[ ${#FILES} -eq 0 || -z "${FILES[1]}" ]]; then

@@ -6,7 +6,7 @@ The repository must not name the owner's projects, company, hosts or people. `Sc
 
 - `~/.config/logreader/anonymity-denylist.txt` (or the file named by `LOGREADER_DENYLIST`), outside the repository: one word per line, case-insensitive. A line that starts with `re:` is an extended regular expression. A line that starts with `#` is a comment. The file never moves into the repository, and its words never appear in a commit, a doc, a profile or a test.
 - Built-in patterns, always on:
-  - a `com.` bundle ID that is not `com.apple.`, `com.example.` or the app's own `com.dev.com.LogReader`;
+  - a `com.` bundle ID that is not `com.apple.`, `com.example.` or the app's own `com.dev.com.LogReader` (Debug builds: `com.dev.com.LogReader.debug`);
   - an `http://` or `https://` host that is not `github.com` (and its subdomains), `gitlab.com`, `api.anthropic.com`, `claude.ai`, `example.com`, `example.org` (and their subdomains), a `.invalid` host, `localhost`, `127.0.0.1`, `keepachangelog.com`, `semver.org`, `www.apple.com`, `developer.apple.com` or `www.w3.org` (the SVG namespace).
 
 ## Sample vocabulary
