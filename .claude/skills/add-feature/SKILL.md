@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Step-by-step workflow for a new feature or a behavior change in LogReader. Use when the user asks to add, change or extend something the app does (a filter, a menu item, a setting, a new log source, an export). Picks the layer for each part, lists the files to create, and ends with the required checks.
+description: Step-by-step workflow for a new feature or a behavior change in Logbook (repository LogReader). Use when the user asks to add, change or extend something the app does (a filter, a menu item, a setting, a new log source, an export). Picks the layer for each part, lists the files to create, and ends with the required checks.
 ---
 
 # Add a feature

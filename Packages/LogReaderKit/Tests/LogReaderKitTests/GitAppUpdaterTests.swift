@@ -6,7 +6,7 @@ struct GitAppUpdaterTests {
 
     private let root = FileManager.default.temporaryDirectory
         .appendingPathComponent("GitAppUpdaterTests-\(UUID().uuidString)", isDirectory: true)
-    private let appURL = URL(fileURLWithPath: "/tmp/GitAppUpdaterTests/LogReader.app")
+    private let appURL = URL(fileURLWithPath: "/tmp/GitAppUpdaterTests/Logbook.app")
 
     @Test func listsTheCommitsThatTheInstalledBuildDoesNotHave() throws {
         defer { removeRoot() }
@@ -53,12 +53,17 @@ struct GitAppUpdaterTests {
         try writeInstalled(commit: "4bf0b5d")
         let updater = GitAppUpdater(
             directory: root,
-            runningAppURL: URL(fileURLWithPath: "/tmp/DerivedData/LogReader.app"),
+            runningAppURL: URL(fileURLWithPath: "/tmp/DerivedData/Logbook.app"),
             installedAppURL: appURL,
             timeout: .seconds(30)
         )
 
         #expect(updater.installed() == nil)
+    }
+
+    @Test func defaultPathsMatchTheInstallScripts() {
+        #expect(GitAppUpdater.defaultInstalledAppURL.path == "/Applications/Logbook.app")
+        #expect(GitAppUpdater.defaultDirectory.path.hasSuffix("/Library/Application Support/LogReader"))
     }
 
     @Test func missingInstalledFileMeansNotInstalled() {

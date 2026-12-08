@@ -1,6 +1,8 @@
-# LogReader
+# Logbook (repository LogReader)
 
-LogReader is a macOS app for reading the log files that an iOS app writes. It finds the files in every iOS simulator and on connected iPhones, shows new entries live, and gives search, filters, bookmarks and copy.
+Logbook is a macOS app for reading the log files that an iOS app writes. It finds the files in every iOS simulator and on connected iPhones, shows new entries live, and gives search, filters, bookmarks and copy.
+
+Logbook is the visible name only (bundle, menus, texts, `/Applications/Logbook.app`). The repository, the Xcode project, the scheme, the modules, the types, the bundle ID `com.dev.com.LogReader`, the support folder `~/Library/Application Support/LogReader` and `.logreader` keep the name LogReader (ADR 0007). Write "Logbook" in user-visible text and docs about the app, "LogReader" in code.
 
 The log format is not fixed: each project describes its logs in `.logreader/profile.json` (a log profile, `docs/log-format.md`, ADR 0006). A project that writes JSON lines needs no profile. The code holds no knowledge of one app's format.
 
@@ -33,6 +35,7 @@ Scripts/install.sh
 
 - Install once with `Scripts/install.sh`. After that, updates come from the update button in the app: it builds `main` of this working copy in its own clone (`~/Library/Application Support/LogReader/source`) with `Scripts/update.sh`. See "Install in /Applications" in `README.md`.
 - An agent never runs `Scripts/install.sh` or `Scripts/update.sh` unless the user asks. Both quit the running app.
+- To test them, set both `LOGREADER_INSTALL_TARGET` (outside `/Applications`) and `LOGREADER_SUPPORT_DIR` (not the real support folder). The scripts then never quit, open or write the real app or the real update folder. They refuse to start when only one variable is set, or when the target does not end in `.app`, is in `/Applications`, is `/`, the home folder or above it, or has fewer than 3 path parts. See "Test an install on copies" in `README.md`.
 
 - macOS 26.4, Xcode 26.6. App target: Swift 5 mode, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`.
 - Both packages: Swift 6 language mode. No UI frameworks.

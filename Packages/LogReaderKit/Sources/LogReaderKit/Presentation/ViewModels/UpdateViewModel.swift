@@ -93,7 +93,7 @@ public final class UpdateViewModel {
     }
 
     public var settingsFooter: String {
-        "LogReader checks the main branch of the working copy it was installed from at launch and every few minutes. "
+        "Logbook checks the main branch of the working copy it was installed from at launch and every few minutes. "
             + "Update Now builds main and installs it even when there are no new commits; the app closes for a few seconds."
     }
 

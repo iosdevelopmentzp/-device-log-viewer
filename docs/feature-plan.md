@@ -196,7 +196,7 @@ Kit and app:
 ## 13. Export the visible entries
 
 - Port `Application/Ports/FileWriter.swift`: `func write(_ data: Data, to url: URL) throws`. Adapter `Infrastructure/DataFileWriter.swift`. Fake records writes.
-- `Application/UseCases/ExportEntries.swift` (dialogs + writer + revealer): `exportVisible(of session: LogSession, format: ExportFormat)`, `enum ExportFormat { case log, json }` (own file). The log format writes the header line `{"v":1,"sep":"\u001e"}` followed by every entry's raw text, `"\n"` and the separator, so the file opens in LogReader again. The JSON format writes an array of the objects from `EntryJSONEncoder`. The data is built in `Task.detached` from a snapshot of `content` and `visible`, then written, then revealed in Finder. A suggested name: the file title with `-filtered` and the extension, colons replaced by `-`.
+- `Application/UseCases/ExportEntries.swift` (dialogs + writer + revealer): `exportVisible(of session: LogSession, format: ExportFormat)`, `enum ExportFormat { case log, json }` (own file). The log format writes the header line `{"v":1,"sep":"\u001e"}` followed by every entry's raw text, `"\n"` and the separator, so the file opens in Logbook again. The JSON format writes an array of the objects from `EntryJSONEncoder`. The data is built in `Task.detached` from a snapshot of `content` and `visible`, then written, then revealed in Finder. A suggested name: the file title with `-filtered` and the extension, colons replaced by `-`.
 - `MainViewModel.exportVisible(format:)`, `isExporting` for a status bar spinner (`StatusBarItem.isExporting`).
 - `LogCommands`: File menu **Export Visible Entries as Log…** and **Export Visible Entries as JSON…** after "Copy All Visible Entries".
 - Tests: `ExportEntriesTests` (a log export re-indexed by `LogIndexer` yields the same number of entries; a JSON export is valid JSON with the right count; cancel writes nothing).
@@ -305,7 +305,7 @@ User-visible:
 - Only development builds (installed from Xcode, `builtByDeveloper: true`) expose their container. Other apps are not listed.
 - A device that is paired but not reachable (`tunnelState` is `unavailable`) is not shown.
 - Delete actions (Move to Trash, Delete Older Files, Delete All Logs) are hidden for device files, apps and devices. The files on the device are never changed.
-- Settings → General: "Show connected devices" (`devices.enabled`, default on). Off means LogReader never runs `devicectl`.
+- Settings → General: "Show connected devices" (`devices.enabled`, default on). Off means Logbook never runs `devicectl`.
 - Search inside files (group 17) skips a device file that has no local copy yet (`.skipped`).
 
 How it works:
@@ -349,7 +349,7 @@ User-visible:
   - after a successful update: "Updated to 4bf0b5d" for one launch, with a close button.
 - App menu: "Check for Updates…" runs the check now. When there is nothing new, the button shows "Up to date" for 5 seconds.
 - The app is closed only for the few seconds when the new bundle replaces the old one. Then it opens again.
-- A development build run from Xcode never checks (no `installed.json`, or the running bundle is not `/Applications/LogReader.app`).
+- A development build run from Xcode never checks (no `installed.json`, or the running bundle is not `/Applications/Logbook.app`).
 
 Files (`~/Library/Application Support/LogReader/`):
 
@@ -379,7 +379,7 @@ The check (once at launch, then every 5 minutes, and from the menu):
 /usr/bin/git -C <source> log --format=%h%x1f%s <installed>..origin/main
 ```
 
-- Skip when `installed.json` is missing, when the app does not run from `/Applications/LogReader.app`, or while an update runs.
+- Skip when `installed.json` is missing, when the app does not run from `/Applications/Logbook.app`, or while an update runs.
 - `merge-base` fails (the installed commit is not in `main`): no update.
 - Full paths for git and zsh. Run every command off the main actor with a timeout (30 s), like `DevicectlRunner`.
 

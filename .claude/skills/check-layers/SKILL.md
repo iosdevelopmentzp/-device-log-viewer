@@ -1,6 +1,6 @@
 ---
 name: check-layers
-description: Run the LogReader layer checks and review a diff against the architecture rules (layers, presentation, one type per file, DI). Use before finishing a change, when the user asks to check the architecture, review layering, or verify that a change respects the rules.
+description: Run the Logbook (repository LogReader) layer checks and review a diff against the architecture rules (layers, presentation, one type per file, DI). Use before finishing a change, when the user asks to check the architecture, review layering, or verify that a change respects the rules.
 ---
 
 # Check layers

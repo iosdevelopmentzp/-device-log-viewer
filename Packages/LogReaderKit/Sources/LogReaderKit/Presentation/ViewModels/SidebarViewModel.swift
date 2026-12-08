@@ -70,7 +70,7 @@ public final class SidebarViewModel {
         guard workspace.profiles.discoveryRules.isEmpty else {
             return "Run the app in a simulator, or open a log file with ⌘O."
         }
-        return "Add the folder of your project in Settings → Projects (⌘,) so LogReader knows which apps to look for, or open a log file with ⌘O."
+        return "Add the folder of your project in Settings → Projects (⌘,) so Logbook knows which apps to look for, or open a log file with ⌘O."
     }
 
     public var isFilteredEmpty: Bool {

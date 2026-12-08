@@ -19,7 +19,7 @@ public final class GitAppUpdater: Sendable {
     }
 
     public static var defaultInstalledAppURL: URL {
-        URL(fileURLWithPath: "/Applications/LogReader.app", isDirectory: true)
+        URL(fileURLWithPath: "/Applications/Logbook.app", isDirectory: true)
     }
 
     public init(directory: URL, runningAppURL: URL, installedAppURL: URL, timeout: DispatchTimeInterval) {

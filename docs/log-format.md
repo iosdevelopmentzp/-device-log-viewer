@@ -1,6 +1,6 @@
 # Log profiles and the built-in JSON format
 
-LogReader has no fixed log format. The format of a project's log files is described by a **log profile**: a JSON file at `<project folder>/.logreader/profile.json`. The project folder is added in Settings → Projects. A file that matches no profile is read with the **built-in profile**, JSON lines (see the end of this file).
+Logbook has no fixed log format. The format of a project's log files is described by a **log profile**: a JSON file at `<project folder>/.logreader/profile.json`. The project folder is added in Settings → Projects. A file that matches no profile is read with the **built-in profile**, JSON lines (see the end of this file).
 
 The core compiles a profile once (`LogEntryGrammar`) and parses the bytes with it. Decision: `docs/adr/0006-log-profiles.md`. Examples: `docs/profiles/text-trailing.json` (a trailing text grammar with a JSON header line), `docs/profiles/text-leading.json` (a leading text grammar, one line per entry with continuation lines), `docs/profiles/regex.json`.
 

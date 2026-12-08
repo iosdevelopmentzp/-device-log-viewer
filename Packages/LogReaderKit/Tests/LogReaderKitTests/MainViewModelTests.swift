@@ -38,7 +38,7 @@ struct MainViewModelTests {
         model.start()
         #expect(model.sessionViews == nil)
         #expect(model.hasSession == false)
-        #expect(model.title == "LogReader")
+        #expect(model.title == "Logbook")
         #expect(model.status == nil)
 
         workspace.open(URL(fileURLWithPath: "/tmp/log-1.txt"))

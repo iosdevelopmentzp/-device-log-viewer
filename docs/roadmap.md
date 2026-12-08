@@ -11,7 +11,7 @@
 
 Physical devices, several windows and tabs, saved filter presets, regex search, time range, export, the JSON tree, "clear the view", log profiles per project.
 
-## Recommendations for a logger that writes files for LogReader
+## Recommendations for a logger that writes files for Logbook
 
 A logger that writes one JSON object per line (`timestamp` in ISO 8601 with `Z`, `level`, `subsystem`, `category`, `message`, `file`, `line`, other keys as fields) needs no profile. For a text format:
 

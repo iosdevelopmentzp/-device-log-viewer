@@ -17,4 +17,4 @@ xcodebuild \
     -quiet \
     build
 
-echo "$DERIVED/Build/Products/$CONFIG/LogReader.app"
+echo "$DERIVED/Build/Products/$CONFIG/Logbook.app"

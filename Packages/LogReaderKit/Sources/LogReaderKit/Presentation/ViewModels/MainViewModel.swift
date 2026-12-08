@@ -29,7 +29,7 @@ public final class MainViewModel {
     @ObservationIgnored private var windowRequestCount = 0
 
     public var title: String {
-        workspace.session?.url.lastPathComponent ?? "LogReader"
+        workspace.session?.url.lastPathComponent ?? "Logbook"
     }
 
     public var subtitle: String {
