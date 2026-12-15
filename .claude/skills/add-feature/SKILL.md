@@ -63,4 +63,4 @@ If `Parsing` or `Filtering` changed: `LOGREADER_PERF=1 swift test -c release --f
 - `docs/architecture.md` when a layer, a store or the data flow changes.
 - A new ADR in `docs/adr/` when a decision in an existing ADR changes.
 
-Do not commit unless the user asks.
+Do the work on a branch `feature/<short-name>`, not on `main`. Do not commit to `main` unless the user asks. Then squash the branch into one commit on `main` as `.claude/rules/git.md` says.

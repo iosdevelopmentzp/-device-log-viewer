@@ -83,6 +83,7 @@ Read `docs/architecture.md` before a bigger change, and `docs/log-format.md` bef
 @.claude/rules/swift-style.md
 @.claude/rules/testing.md
 @.claude/rules/anonymity.md
+@.claude/rules/git.md
 
 ## Skills
 
@@ -92,4 +93,4 @@ Read `docs/architecture.md` before a bigger change, and `docs/log-format.md` bef
 
 ## Change log and docs
 
-Every change updates `CHANGELOG.md` (section `Unreleased`). When behavior, structure or the log format changes, update the matching file in `docs/`. Commit only when the user asks.
+Every change updates `CHANGELOG.md` (section `Unreleased`). When behavior, structure or the log format changes, update the matching file in `docs/`. Commit only when the user asks: one feature is one squash commit on `main` (`.claude/rules/git.md`).
