@@ -5,6 +5,10 @@ final class LogCellView: NSTableCellView {
     let label = NSTextField(labelWithString: "")
     private let expandedText: ExpandedTextView?
     var onToggle: (() -> Void)?
+    var onShowMore: (() -> Void)? {
+        get { expandedText?.onShowMore }
+        set { expandedText?.onShowMore = newValue }
+    }
     var verticalInset: CGFloat = 3 {
         didSet { top?.constant = verticalInset }
     }
@@ -77,8 +81,8 @@ final class LogCellView: NSTableCellView {
         applyStyle()
     }
 
-    func setExpandedText(_ text: NSAttributedString, lineRanges: [NSRange], lineHeight: CGFloat, font: NSFont) {
-        expandedText?.setLines(lineRanges, lineHeight: lineHeight, font: font)
+    func setExpandedText(_ text: NSAttributedString, lineRanges: [NSRange], lineHeight: CGFloat, font: NSFont, hasMoreLinesNote: Bool) {
+        expandedText?.setLines(lineRanges, lineHeight: lineHeight, font: font, hasMoreLinesNote: hasMoreLinesNote)
         setAttributedText(text)
     }
 

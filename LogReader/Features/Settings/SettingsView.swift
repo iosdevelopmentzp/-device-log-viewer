@@ -35,6 +35,9 @@ struct SettingsView: View {
                 Picker("Font", selection: $settings.fontFamily) {
                     ForEach(settings.fontFamilyOptions, id: \.self) { Text($0.displayName).tag($0) }
                 }
+                Picker("Lines in an expanded row", selection: $settings.expandedLineLimit) {
+                    ForEach(settings.expandedLineLimitOptions, id: \.self) { Text($0.displayName).tag($0) }
+                }
             }
             Section("Columns") {
                 ForEach(settings.columnOptions) { option in

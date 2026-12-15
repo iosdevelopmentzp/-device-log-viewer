@@ -11,4 +11,5 @@ public enum TextStyle: Sendable, Equatable {
     case globalMatch
     case localMatch
     case badge
+    case link
 }

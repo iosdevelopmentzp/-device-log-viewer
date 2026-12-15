@@ -52,6 +52,13 @@ public final class SettingsViewModel {
         set { settings.collapsesRepeats = newValue }
     }
 
+    public var expandedLineLimit: ExpandedLineLimit {
+        get { settings.expandedLineLimit }
+        set { settings.expandedLineLimit = newValue }
+    }
+
+    public var expandedMaxLines: Int { settings.expandedLineLimit.maxLines }
+
     public var sidebarShowsBootedOnly: Bool {
         get { settings.sidebarShowsBootedOnly }
         set { settings.sidebarShowsBootedOnly = newValue }
@@ -99,6 +106,8 @@ public final class SettingsViewModel {
     public var rowDensityOptions: [RowDensity] { RowDensity.allCases }
 
     public var fontFamilyOptions: [FontFamily] { FontFamily.allCases }
+
+    public var expandedLineLimitOptions: [ExpandedLineLimit] { ExpandedLineLimit.allCases }
 
     public var columnOptions: [ColumnOption] {
         var seen = Set<LogTableColumn>()

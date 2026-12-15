@@ -23,6 +23,10 @@ final class LogNSTableView: NSTableView {
     @objc func copy(_ sender: Any?) {
         onCopy?()
     }
+
+    override func validateProposedFirstResponder(_ responder: NSResponder, for event: NSEvent?) -> Bool {
+        responder is ExpandedTextView || super.validateProposedFirstResponder(responder, for: event)
+    }
 }
 
 // MARK: - Private

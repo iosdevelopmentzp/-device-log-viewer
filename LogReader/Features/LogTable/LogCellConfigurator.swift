@@ -42,9 +42,19 @@ struct LogCellConfigurator {
         }
     }
 
-    func configureExpanded(_ cell: LogCellView, item: ExpandedMessageItem, lineHeight: CGFloat) {
+    func configureExpanded(_ cell: LogCellView, item: ExpandedMessageItem, lineHeight: CGFloat, onShowMore: @escaping (LogCellView) -> Void) {
         let sheet = expandedSheet
-        cell.setExpandedText(NSAttributedString(item.text, sheet: sheet), lineRanges: item.lineRanges, lineHeight: lineHeight, font: sheet.font)
+        cell.setExpandedText(
+            NSAttributedString(item.text, sheet: sheet),
+            lineRanges: item.lineRanges,
+            lineHeight: lineHeight,
+            font: sheet.font,
+            hasMoreLinesNote: item.hasMoreLinesNote
+        )
+        cell.onShowMore = { [weak cell] in
+            guard let cell else { return }
+            onShowMore(cell)
+        }
     }
 
     func groupInset(for indent: GroupIndent) -> CGFloat {

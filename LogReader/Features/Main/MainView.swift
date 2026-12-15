@@ -99,6 +99,7 @@ private extension MainView {
                 rowDensity: settings.rowDensity,
                 fontFamily: settings.fontFamily,
                 expandsRows: settings.expandsRows,
+                expandedMaxLines: settings.expandedMaxLines,
                 collapsesRepeats: settings.collapsesRepeats,
                 onToggleInspector: model.toggleInspector,
                 onShowInspector: model.showInspector

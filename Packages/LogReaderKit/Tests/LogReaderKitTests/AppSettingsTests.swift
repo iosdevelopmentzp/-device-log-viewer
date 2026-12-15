@@ -18,6 +18,7 @@ struct AppSettingsTests {
         #expect(settings.followLatestFile)
         #expect(settings.expandsRows == false)
         #expect(settings.collapsesRepeats == false)
+        #expect(settings.expandedLineLimit == .lines5000)
         #expect(settings.searchScope == .message)
         #expect(settings.searchUsesRegex == false)
         #expect(settings.sidebarShowsBootedOnly == false)
@@ -43,6 +44,7 @@ struct AppSettingsTests {
         settings.followLatestFile = false
         settings.expandsRows = true
         settings.collapsesRepeats = true
+        settings.expandedLineLimit = .unlimited
         settings.searchScope = SearchScope(ids: ["message", "source"])
         settings.searchUsesRegex = true
         settings.sidebarShowsBootedOnly = true
@@ -58,6 +60,7 @@ struct AppSettingsTests {
         #expect(reloaded.hiddenColumns == [.delta, .attribute("tags")])
         #expect(reloaded.rowDensity == .compact)
         #expect(reloaded.fontFamily == .system)
+        #expect(reloaded.expandedLineLimit == .unlimited)
         #expect(reloaded.followLatestFile == false)
         #expect(reloaded.expandsRows)
         #expect(reloaded.collapsesRepeats)
@@ -116,7 +119,10 @@ struct AppSettingsTests {
         settings.rowDensity = .compact
         settings.fontFamily = .system
 
+        settings.expandedLineLimit = .lines1000
+
         #expect(store.object(forKey: "table.hiddenColumns") as? [String] == ["delta", "source"])
+        #expect(store.string(forKey: "table.expandedLineLimit") == "1000")
         #expect(store.string(forKey: "table.density") == "compact")
         #expect(store.string(forKey: "table.fontFamily") == "system")
     }
@@ -148,12 +154,14 @@ struct AppSettingsTests {
         store.set(["tags", "message"], forKey: "table.hiddenColumns")
         store.set("dense", forKey: "table.density")
         store.set("serif", forKey: "table.fontFamily")
+        store.set("7", forKey: "table.expandedLineLimit")
 
         let settings = AppSettings(store: store)
 
         #expect(settings.hiddenColumns == [.attribute("tags")])
         #expect(settings.rowDensity == .comfortable)
         #expect(settings.fontFamily == .monospaced)
+        #expect(settings.expandedLineLimit == .lines5000)
     }
 
     @Test func fontSizeIsClamped() {

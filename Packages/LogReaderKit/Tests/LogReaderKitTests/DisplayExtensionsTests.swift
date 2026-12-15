@@ -79,6 +79,7 @@ struct DisplayExtensionsTests {
 
     @Test func rowDensityNames() {
         #expect(RowDensity.allCases.map(\.displayName) == ["Compact", "Comfortable"])
+        #expect(ExpandedLineLimit.allCases.map(\.displayName) == ["1 000 lines", "5 000 lines", "No limit"])
     }
 
     @Test func fontFamilyNames() {

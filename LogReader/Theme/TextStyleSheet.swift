@@ -35,6 +35,8 @@ struct TextStyleSheet {
             [.backgroundColor: LogColors.globalMatch, .foregroundColor: LogColors.matchText]
         case .localMatch:
             [.backgroundColor: LogColors.localMatch, .foregroundColor: LogColors.matchText]
+        case .link:
+            Self.linkAttributes
         case .badge:
             [.font: LogFonts.text(size: max(fontSize - 2, 8), weight: .bold, family: fontFamily), .foregroundColor: LogColors.secondaryText]
         }

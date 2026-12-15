@@ -67,6 +67,7 @@ struct MessageTextBuilderTests {
 
         #expect(item.text.spans == [StyledText.Span(range: NSRange(location: 0, length: 5), style: .message(nil))])
         #expect(item.lineRanges == [NSRange(location: 0, length: 5)])
+        #expect(item.hasMoreLinesNote == false)
     }
 
     @Test func expandedMessageReplacesTabsAndCarriageReturns() {
@@ -85,11 +86,12 @@ struct MessageTextBuilderTests {
 
         let item = builder.expandedMessage(message: "abcdefghij", body: "", style: nil, columns: 2, maxLines: 3)
 
-        #expect(item.text.string == "abcd\n… 3 more lines. The inspector shows the whole entry.")
-        #expect(item.lineRanges == [NSRange(location: 0, length: 2), NSRange(location: 2, length: 2), NSRange(location: 5, length: 52)])
+        #expect(item.text.string == "abcd\n… 3 more lines. Click to see the whole entry in the inspector.")
+        #expect(item.lineRanges == [NSRange(location: 0, length: 2), NSRange(location: 2, length: 2), NSRange(location: 5, length: 62)])
+        #expect(item.hasMoreLinesNote)
         #expect(item.text.spans == [
             StyledText.Span(range: NSRange(location: 0, length: 4), style: .message(nil)),
-            StyledText.Span(range: NSRange(location: 5, length: 52), style: .preview)
+            StyledText.Span(range: NSRange(location: 5, length: 62), style: .link)
         ])
     }
 

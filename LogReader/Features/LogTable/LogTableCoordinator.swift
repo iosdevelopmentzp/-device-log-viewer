@@ -12,6 +12,7 @@ final class LogTableCoordinator: NSObject {
     private(set) var configurator = LogCellConfigurator(sheet: TextStyleSheet(fontSize: 12, fontFamily: .monospaced))
     private var timeZoneMode: TimeZoneMode?
     private var expandsRows = false
+    private var maxExpandedLines = ExpandedLineLimit.lines5000.maxLines
     private var lineHeight: CGFloat = 16
     private var expandedLineHeight: CGFloat = 16
     private var characterWidth: CGFloat = 7
@@ -25,7 +26,6 @@ final class LogTableCoordinator: NSObject {
     private(set) var hiddenColumns: Set<LogTableColumn> = []
 
     private static let expandedMessageIdentifier = NSUserInterfaceItemIdentifier("message.expanded")
-    private static let maxExpandedLines = 1000
 
     func install(tableView: LogNSTableView, scrollView: NSScrollView) {
         self.tableView = tableView
@@ -61,7 +61,8 @@ final class LogTableCoordinator: NSObject {
             hiddenColumns: view.hiddenColumns,
             rowDensity: view.rowDensity,
             fontFamily: view.fontFamily,
-            expandsRows: view.expandsRows
+            expandsRows: view.expandsRows,
+            maxExpandedLines: view.expandedMaxLines
         )
         view.presenter.setCollapsesRepeats(view.collapsesRepeats)
         attach(view.presenter)
@@ -163,8 +164,11 @@ extension LogTableCoordinator: NSTableViewDelegate {
         cell.verticalInset = verticalInset
         if isExpandedMessage {
             let columns = messageColumns(atRow: row)
-            guard let message = presenter?.expandedMessage(at: row, columns: columns, maxLines: Self.maxExpandedLines) else { return nil }
-            configurator.configureExpanded(cell, item: message, lineHeight: expandedLineHeight)
+            guard let message = presenter?.expandedMessage(at: row, columns: columns, maxLines: maxExpandedLines) else { return nil }
+            configurator.configureExpanded(cell, item: message, lineHeight: expandedLineHeight) { [weak self] cell in
+                guard let self else { return }
+                showEntry(of: cell)
+            }
         } else {
             configurator.configure(cell, column: column, item: item)
         }
@@ -182,7 +186,7 @@ extension LogTableCoordinator: NSTableViewDelegate {
             presenter: presenter,
             lineHeight: expandedLineHeight,
             verticalInset: verticalInset,
-            maxLines: Self.maxExpandedLines
+            maxLines: maxExpandedLines
         )
     }
 
@@ -257,7 +261,8 @@ private extension LogTableCoordinator {
         hiddenColumns: Set<LogTableColumn>,
         rowDensity: RowDensity,
         fontFamily: FontFamily,
-        expandsRows: Bool
+        expandsRows: Bool,
+        maxExpandedLines: Int
     ) {
         guard let tableView else { return }
         self.hiddenColumns = hiddenColumns
@@ -267,9 +272,11 @@ private extension LogTableCoordinator {
             || fontFamily != configurator.sheet.fontFamily
             || verticalInset != self.verticalInset
             || expandsRows != self.expandsRows
+            || maxExpandedLines != self.maxExpandedLines
         guard isLayoutChanged || timeZoneMode != self.timeZoneMode else { return }
         self.timeZoneMode = timeZoneMode
         self.expandsRows = expandsRows
+        self.maxExpandedLines = maxExpandedLines
         self.verticalInset = verticalInset
         configurator = LogCellConfigurator(sheet: TextStyleSheet(fontSize: fontSize, fontFamily: fontFamily))
         lineHeight = ceil(NSLayoutManager().defaultLineHeight(for: configurator.sheet.font))
@@ -315,6 +322,14 @@ private extension LogTableCoordinator {
             return
         }
         scrollRowToCenter(anchorRow)
+    }
+
+    func showEntry(of cell: NSView) {
+        guard let tableView else { return }
+        let row = tableView.row(for: cell)
+        guard row >= 0 else { return }
+        tableView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+        representable?.onShowInspector()
     }
 
     func restoreSelection() {

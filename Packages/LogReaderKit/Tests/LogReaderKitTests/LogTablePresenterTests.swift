@@ -123,8 +123,9 @@ struct LogTablePresenterTests {
 
         #expect(message?.lineRanges.count == 10)
         #expect(message?.lineRanges[8] == NSRange(location: 704, length: 100))
-        #expect(message?.text.string.hasSuffix("x\n… 493 more lines. The inspector shows the whole entry.") == true)
-        #expect(message?.text.spans.last == StyledText.Span(range: NSRange(location: 805, length: 54), style: .preview))
+        #expect(message?.text.string.hasSuffix("x\n… 493 more lines. Click to see the whole entry in the inspector.") == true)
+        #expect(message?.text.spans.last == StyledText.Span(range: NSRange(location: 805, length: 64), style: .link))
+        #expect(message?.hasMoreLinesNote == true)
         #expect(presenter.lineCount(row: 0, columns: 100, maxLines: 10) == 10)
     }
 

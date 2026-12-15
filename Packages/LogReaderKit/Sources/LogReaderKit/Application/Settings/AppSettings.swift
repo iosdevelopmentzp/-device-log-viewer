@@ -17,6 +17,7 @@ public final class AppSettings {
         static let followLatestFile = "settings.followLatestFile"
         static let expandsRows = "settings.expandsRows"
         static let collapsesRepeats = "table.collapseRepeats"
+        static let expandedLineLimit = "table.expandedLineLimit"
         static let legacySearchScope = "settings.searchScope"
         static let searchScope = "settings.searchScopeIDs"
         static let searchUsesRegex = "search.regex"
@@ -57,6 +58,9 @@ public final class AppSettings {
     }
     public var collapsesRepeats: Bool {
         didSet { store.set(collapsesRepeats, forKey: Key.collapsesRepeats) }
+    }
+    public var expandedLineLimit: ExpandedLineLimit {
+        didSet { store.set(expandedLineLimit.rawValue, forKey: Key.expandedLineLimit) }
     }
     public var searchScope: SearchScope {
         didSet { store.set(searchScope.ids.sorted(), forKey: Key.searchScope) }
@@ -121,6 +125,7 @@ public final class AppSettings {
         self.followLatestFile = store.object(forKey: Key.followLatestFile) as? Bool ?? true
         self.expandsRows = store.bool(forKey: Key.expandsRows)
         self.collapsesRepeats = store.bool(forKey: Key.collapsesRepeats)
+        self.expandedLineLimit = store.string(forKey: Key.expandedLineLimit).flatMap(ExpandedLineLimit.init(rawValue:)) ?? .lines5000
         self.searchScope = Self.loadSearchScope(from: store)
         self.searchUsesRegex = store.bool(forKey: Key.searchUsesRegex)
         self.sidebarShowsBootedOnly = store.bool(forKey: Key.sidebarShowsBootedOnly)

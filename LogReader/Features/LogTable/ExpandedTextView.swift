@@ -5,10 +5,17 @@ final class ExpandedTextView: NSView {
     var text = NSAttributedString() {
         didSet { needsDisplay = true }
     }
+    var onShowMore: (() -> Void)?
 
     private var lineRanges: [NSRange] = []
     private var lineHeight: CGFloat = 16
     private var baselineOffset: CGFloat = 12
+    private var hasMoreLinesNote = false
+
+    private var noteRect: NSRect? {
+        guard hasMoreLinesNote, let last = lineRanges.indices.last else { return nil }
+        return NSRect(x: 0, y: CGFloat(last) * lineHeight, width: bounds.width, height: lineHeight)
+    }
 
     override var isFlipped: Bool { true }
 
@@ -24,11 +31,13 @@ final class ExpandedTextView: NSView {
         nil
     }
 
-    func setLines(_ lineRanges: [NSRange], lineHeight: CGFloat, font: NSFont) {
+    func setLines(_ lineRanges: [NSRange], lineHeight: CGFloat, font: NSFont, hasMoreLinesNote: Bool) {
         self.lineRanges = lineRanges
         self.lineHeight = lineHeight
+        self.hasMoreLinesNote = hasMoreLinesNote
         baselineOffset = ceil(font.ascender)
         needsDisplay = true
+        window?.invalidateCursorRects(for: self)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -43,7 +52,17 @@ final class ExpandedTextView: NSView {
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
-        nil
+        guard let noteRect, noteRect.contains(convert(point, from: superview)) else { return nil }
+        return self
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        onShowMore?()
+    }
+
+    override func resetCursorRects() {
+        guard let noteRect else { return }
+        addCursorRect(noteRect, cursor: .pointingHand)
     }
 }
 

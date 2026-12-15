@@ -23,6 +23,7 @@ struct SettingsViewModelTests {
         model.timeZoneMode = .utc
         model.rowDensity = .compact
         model.fontFamily = .system
+        model.expandedLineLimit = .lines1000
         model.followLatestFile = false
         model.sidebarShowsBootedOnly = true
         model.alertsOnErrors = false
@@ -36,6 +37,8 @@ struct SettingsViewModelTests {
         #expect(model.rowDensity == .compact)
         #expect(settings.fontFamily == .system)
         #expect(model.fontFamily == .system)
+        #expect(settings.expandedLineLimit == .lines1000)
+        #expect(model.expandedMaxLines == 1000)
         #expect(settings.followLatestFile == false)
         #expect(settings.sidebarShowsBootedOnly)
         #expect(settings.alertsOnErrors == false)
@@ -83,6 +86,7 @@ struct SettingsViewModelTests {
         #expect(options.filter { $0.canHide == false }.map(\.column) == [.message])
         #expect(model.rowDensityOptions == [.compact, .comfortable])
         #expect(model.fontFamilyOptions == [.monospaced, .system])
+        #expect(model.expandedLineLimitOptions == [.lines1000, .lines5000, .unlimited])
     }
 
     @Test func expandRowsTextsFollowTheSetting() {

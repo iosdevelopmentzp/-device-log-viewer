@@ -31,7 +31,8 @@ public struct MessageTextBuilder: Sendable {
         guard lineCount > maxLines else {
             return ExpandedMessageItem(
                 text: expandedStyled(text.string, messageLength: text.messageLength, style: style),
-                lineRanges: LogTextMetrics.wrappedLineRanges(ofDrawableText: text.string, columns: columns, maxLines: maxLines)
+                lineRanges: LogTextMetrics.wrappedLineRanges(ofDrawableText: text.string, columns: columns, maxLines: maxLines),
+                hasMoreLinesNote: false
             )
         }
         let ranges = LogTextMetrics.wrappedLineRanges(ofDrawableText: text.string, columns: columns, maxLines: maxLines - 1)
@@ -40,8 +41,9 @@ public struct MessageTextBuilder: Sendable {
         let marker = Self.moreLinesText(lineCount - ranges.count)
         let markerRange = NSRange(location: shown.string.utf16.count + 1, length: marker.utf16.count)
         return ExpandedMessageItem(
-            text: StyledText(string: shown.string + "\n" + marker, spans: shown.spans + [StyledText.Span(range: markerRange, style: .preview)]),
-            lineRanges: ranges + [markerRange]
+            text: StyledText(string: shown.string + "\n" + marker, spans: shown.spans + [StyledText.Span(range: markerRange, style: .link)]),
+            lineRanges: ranges + [markerRange],
+            hasMoreLinesNote: true
         )
     }
 
@@ -62,7 +64,7 @@ private extension MessageTextBuilder {
     }
 
     static func moreLinesText(_ count: Int) -> String {
-        "… \(GroupedNumberText.text(count)) more lines. The inspector shows the whole entry."
+        "… \(GroupedNumberText.text(count)) more lines. Click to see the whole entry in the inspector."
     }
 
     func expandedStyled(_ string: String, messageLength: Int, style: LevelStyle?) -> StyledText {

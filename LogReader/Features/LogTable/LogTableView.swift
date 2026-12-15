@@ -11,6 +11,7 @@ struct LogTableView: NSViewRepresentable {
     let rowDensity: RowDensity
     let fontFamily: FontFamily
     let expandsRows: Bool
+    let expandedMaxLines: Int
     let collapsesRepeats: Bool
     let onToggleInspector: () -> Void
     let onShowInspector: () -> Void
